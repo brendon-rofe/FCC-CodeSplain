@@ -24,6 +24,18 @@ const limiter = rateLimit({
 
 app.use(limiter)
 
+app.post("/api/explain-code", async (req, res) => {
+  try {
+    const { code, languge } = req.body;
+    if (!code) {
+      return res.status(400).json({ error: "Code is required" });
+    }
+  } catch (err) {
+    console.error("Code explain api error:", err);
+    res.status(500).json({ error: "Internal server error", details: err.message }); 
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
