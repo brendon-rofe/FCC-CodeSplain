@@ -12,7 +12,7 @@ const ai = new GoogleGenAI({});
 async function explainCode(code, language) {
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
-    contents: `Explain how the following code written in ${language} works: ` + code,
+    contents: `Explain briefly how the following code written in ${language} works, in simple terms: ` + code,
   });
   return response.text;
 }
@@ -40,7 +40,8 @@ app.post("/api/explain-code", async (req, res) => {
     if (!code) {
       return res.status(400).json({ error: "Code is required" });
     }
-    return res.json({ code, language })
+    const result = await explainCode(code, language);
+    res.json({ result });
   } catch (err) {
     console.error("Code explain api error:", err);
     res.status(500).json({ error: "Internal server error", details: err.message }); 
