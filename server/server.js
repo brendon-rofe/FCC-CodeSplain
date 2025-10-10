@@ -3,9 +3,20 @@ import express from "express"
 import cors from "cors"
 import rateLimit from "express-rate-limit"
 import helmet from "helmet"
+import { GoogleGenAI } from "@google/genai";
 
 const app = express();
 const PORT = 3000;
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: "Explain how AI works in a few words",
+  });
+  console.log(response.text);
+  return response.text;
+}
 
 app.use(helmet())
 
@@ -23,6 +34,11 @@ const limiter = rateLimit({
 })
 
 app.use(limiter)
+
+app.get("/api/test", async (req, res) => {
+  const result = await main()
+  return res.json({ result })
+});
 
 app.post("/api/explain-code", async (req, res) => {
   try {
