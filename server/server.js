@@ -41,6 +41,9 @@ app.post("/api/explain-code", async (req, res) => {
       return res.status(400).json({ error: "Code is required" });
     }
     const result = await explainCode(code, language);
+    if(!result) {
+      return res.status(500).json({ error: "Failed to explain code" });
+    }
     res.json({ result });
   } catch (err) {
     console.error("Code explain api error:", err);
