@@ -9,10 +9,10 @@ const app = express();
 const PORT = 3000;
 const ai = new GoogleGenAI({});
 
-async function main() {
+async function explainCode(code) {
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
-    contents: "Explain how AI works in a few words",
+    contents: "Explain how the following code works: " + code,
   });
   return response.text;
 }
@@ -33,11 +33,6 @@ const limiter = rateLimit({
 })
 
 app.use(limiter)
-
-app.get("/api/test", async (req, res) => {
-  const result = await main()
-  return res.json({ result })
-});
 
 app.post("/api/explain-code", async (req, res) => {
   try {
