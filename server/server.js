@@ -14,7 +14,6 @@ async function main() {
     model: "gemini-2.5-flash",
     contents: "Explain how AI works in a few words",
   });
-  console.log(response.text);
   return response.text;
 }
 
