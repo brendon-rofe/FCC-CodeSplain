@@ -9,10 +9,10 @@ const app = express();
 const PORT = 3000;
 const ai = new GoogleGenAI({});
 
-async function explainCode(code) {
+async function explainCode(code, language) {
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
-    contents: "Explain how the following code works: " + code,
+    contents: `Explain how the following code written in ${language} works: ` + code,
   });
   return response.text;
 }
